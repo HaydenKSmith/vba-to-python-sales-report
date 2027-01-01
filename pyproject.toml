@@ -1,0 +1,18 @@
+[project]
+name = "sales-report"
+version = "1.0.0"
+description = "Monthly sales report migrated from an Excel VBA macro to Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
