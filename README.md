@@ -2,6 +2,18 @@
 
 Many small teams run a monthly sales report through a VBA macro like this: open last month’s export, click a button, and hope the cleaned totals still match the source sheet. This repository keeps that original macro and replaces it with a tested Python script that produces the same workbook.
 
+![Before and after: the raw sales export and the monthly sales report produced from it](docs/images/before-after.png)
+
+## Quick start on Windows
+
+Python 3.10 or later is required ([python.org](https://www.python.org/downloads/)).
+
+Double-click `run.bat` in the repository folder. It creates a virtual environment in `.venv`, installs the requirements, and builds the report from the sample export with a fixed report date.
+
+When it finishes, open `reports\monthly_sales_report_20260131.xlsx`.
+
+The rest of this README describes the project in detail, including manual setup for Windows, Linux and macOS.
+
 The input is a raw sales export with six columns: date, region, rep, product, units, and unit price. The output is a dated Excel file with a region-and-product summary, a totals row, and a cleaned transaction sheet.
 
 ## The problem
@@ -141,6 +153,12 @@ A VBA-to-Python migration is finished when the new script can replace the macro 
 4. **Leave a readable map.** Someone who knows the old macro should be able to find each step in the new code without reverse-engineering either side.
 
 The original `.bas` file stays in the repository so that mapping remains checkable.
+
+## Related projects
+
+- [excel-report-automation](https://github.com/HaydenKSmith/excel-report-automation): Consolidate weekly site timesheets from several Excel workbooks into one validated master workbook.
+- [excel-to-sql-pipeline](https://github.com/HaydenKSmith/excel-to-sql-pipeline): Load messy Excel workbooks into a validated SQLite or PostgreSQL database.
+- [excel-to-powerbi](https://github.com/HaydenKSmith/excel-to-powerbi): Clean a messy Excel operations workbook with Power Query and build a star-schema Power BI dashboard.
 
 ## License
 
